@@ -3,14 +3,14 @@ import { ContractTag, ITagService } from "atq-types";
 // --- constants ---
 export const PAGE = 1000; // The Graph caps page size at 1 000
 /**
- * Canonical Uniswap-V3 subgraph on Arbitrum One
- * Deployment ID: FbCGRftH4a3yZugY7TnbYgPJVEv2LvMT6oF1fxPe9aJM
+ * Canonical Uniswap-V3 subgraph on Avalanche C-Chain
+ * Deployment ID: GVH9h9KZ9CqheUEL93qMbq7QwgoBu32QXQDPR6bev4Eo
  */
 export function endpoint(apiKey?: string): string {
   if (!apiKey || apiKey === "dummy") {
-    return "https://api.thegraph.com/subgraphs/id/FbCGRftH4a3yZugY7TnbYgPJVEv2LvMT6oF1fxPe9aJM";
+    return "https://gateway.thegraph.com/api/[api-key]/subgraphs/id/GVH9h9KZ9CqheUEL93qMbq7QwgoBu32QXQDPR6bev4Eo";
   }
-  return `https://gateway-arbitrum.network.thegraph.com/api/${apiKey}/subgraphs/id/FbCGRftH4a3yZugY7TnbYgPJVEv2LvMT6oF1fxPe9aJM`;
+  return `https://gateway.thegraph.com/api/${apiKey}/subgraphs/id/GVH9h9KZ9CqheUEL93qMbq7QwgoBu32QXQDPR6bev4Eo`;
 }
 
 // --- query ---
@@ -126,7 +126,7 @@ class TagService implements ITagService {
     chainId: string,
     apiKey: string
   ): Promise<ContractTag[]> => {
-    if (Number(chainId) !== 42161)
+    if (Number(chainId) !== 43114)
       throw new Error(`Unsupported Chain ID: ${chainId}.`);
     if (!apiKey) throw new Error("API key is required");
     let lastTimestamp = 0;
